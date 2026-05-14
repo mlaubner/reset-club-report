@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reset Club — Senior Stakeholder Report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #F5F2EE; color: #1A1A1A; padding: 40px 20px; }
+  .page { max-width: 900px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 48px; border: 0.5px solid #E0DDD8; }
+
+  /* Header */
+  .header { border-bottom: 0.5px solid #E0DDD8; padding-bottom: 20px; margin-bottom: 28px; }
+  .brand { font-size: 11px; font-weight: 600; color: #888; letter-spacing: 0.1em; margin-bottom: 8px; text-transform: uppercase; }
+  .report-title { font-size: 28px; font-weight: 500; color: #1A1A1A; margin-bottom: 6px; }
+  .report-meta { font-size: 13px; color: #888; }
+
+  /* Section labels */
+  .section-label { font-size: 10px; font-weight: 600; color: #888; letter-spacing: 0.1em; text-transform: uppercase; margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 0.5px solid #E0DDD8; }
+
+  /* Intro */
+  .intro-card { background: #F5F2EE; border-radius: 12px; padding: 18px 20px; font-size: 13px; color: #555; line-height: 1.75; }
+  .intro-card strong { color: #1A1A1A; font-weight: 500; }
+
+  /* Metrics */
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .metric-card { background: #F5F2EE; border-radius: 10px; padding: 16px; text-align: center; }
+  .metric-label { font-size: 11px; color: #888; margin-bottom: 6px; }
+  .metric-value { font-size: 26px; font-weight: 500; color: #1A1A1A; }
+  .metric-sub { font-size: 11px; color: #888; margin-top: 4px; }
+
+  /* Sprint cards */
+  .sprint-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sprint-card { background: #fff; border: 0.5px solid #E0DDD8; border-radius: 14px; padding: 18px 20px; }
+  .sprint-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .sprint-id { font-size: 11px; font-weight: 500; color: #888; }
+  .sprint-title { font-size: 14px; font-weight: 500; color: #1A1A1A; margin-bottom: 8px; }
+  .sprint-desc { font-size: 12px; color: #666; line-height: 1.65; }
+
+  /* Status pills */
+  .status-pill { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 99px; }
+  .pill-green { background: #EAF3DE; color: #27500A; }
+  .pill-amber { background: #FAEEDA; color: #633806; }
+  .pill-red { background: #FCEBEB; color: #A32D2D; }
+
+  /* RAG table */
+  .rag-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rag-table th { text-align: left; padding: 9px 12px; font-size: 11px; font-weight: 500; color: #888; border-bottom: 0.5px solid #E0DDD8; background: #F5F2EE; }
+  .rag-table td { padding: 10px 12px; border-bottom: 0.5px solid #E0DDD8; color: #1A1A1A; vertical-align: top; }
+  .rag-table tr:last-child td { border-bottom: none; }
+  .rag-table tr:hover td { background: #FAFAF8; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-green { background: #639922; }
+  .dot-amber { background: #EF9F27; }
+  .dot-red { background: #E24B4A; }
+  .rag-evidence { font-size: 12px; color: #666; line-height: 1.6; }
+
+  /* Roadmap */
+  .roadmap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .roadmap-phase { border-radius: 12px; border: 0.5px solid #E0DDD8; overflow: hidden; }
+  .roadmap-phase-header { padding: 10px 14px; font-size: 12px; font-weight: 500; }
+  .roadmap-phase-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; background: #fff; }
+  .roadmap-item { font-size: 11px; color: #666; line-height: 1.5; padding: 5px 8px; border-radius: 8px; background: #F5F2EE; }
+  .roadmap-item.highlight-green { background: #EAF3DE; color: #27500A; font-weight: 500; }
+  .roadmap-item.highlight-amber { background: #FAEEDA; color: #633806; font-weight: 500; }
+
+  /* North Star */
+  .north-star { background: #fff; border: 0.5px solid #E0DDD8; border-left: 3px solid #639922; padding: 16px 20px; }
+  .north-star-title { font-size: 13px; font-weight: 500; color: #27500A; margin-bottom: 6px; }
+  .north-star-desc { font-size: 13px; color: #666; line-height: 1.7; }
+
+  /* Footer */
+  .footer { margin-top: 36px; padding-top: 16px; border-top: 0.5px solid #E0DDD8; display: flex; justify-content: space-between; align-items: center; }
+  .footer-note { font-size: 11px; color: #aaa; }
+
+  /* Print */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { border: none; border-radius: 0; padding: 32px; box-shadow: none; }
+    .sprint-card, .rag-table tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="brand">Reset Club · Senior Stakeholder Report</div>
+    <div class="report-title">Project Status Update</div>
+    <div class="report-meta">Miriam Laubner · AI Project Management Program · As of 13 May 2026</div>
+  </div>
+
+  <div class="section-label">Introduction</div>
+  <div class="intro-card">
+    <strong>Reset Club</strong> is a minimalist, ritual-based lifestyle brand offering physical products — Palo Santo and an Offline Timer as the MVP launch products — as a simple toolkit for everyday mental reset. No app, no programme, no pressure.
+    <br><br>
+    This report covers the current project status including sprint progress, key metrics, RAG status, and the high-level roadmap through Q1 2027. The MVP launches with a Shopify D2C webshop and a focused content presence on Instagram and TikTok. The <strong>Sprint Review checkpoint is scheduled for mid-June 2026</strong> — the Go / No-Go decision before Phase 3.
+  </div>
+
+  <div class="section-label">Key Metrics</div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">MVP launch products</div>
+      <div class="metric-value">2</div>
+      <div class="metric-sub">Palo Santo + Offline Timer</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">North Star target</div>
+      <div class="metric-value">10</div>
+      <div class="metric-sub">Organic orders in 4 weeks</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Revenue target Q4 2026</div>
+      <div class="metric-value">2.5k</div>
+      <div class="metric-sub">EUR net / month</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Revenue target Q1 2027</div>
+      <div class="metric-value">5k</div>
+      <div class="metric-sub">EUR net / month</div>
+    </div>
+  </div>
+
+  <div class="section-label">Sprint Progress</div>
+  <div class="sprint-grid">
+    <div class="sprint-card">
+      <div class="sprint-header">
+        <span class="sprint-id">Phase 1 · Branding & Product</span>
+        <span class="status-pill pill-green">In progress</span>
+      </div>
+      <div class="sprint-title">Brand identity, supplier research & validation</div>
+      <div class="sprint-desc">Brand positioning brief, logo + stamp design (Figma), packaging concept, Tally survey to validate pricing and channel preference before any build. Palo Santo supplier sourcing initiated.</div>
+    </div>
+    <div class="sprint-card">
+      <div class="sprint-header">
+        <span class="sprint-id">Phase 2 · Shopify Sprint</span>
+        <span class="status-pill pill-amber">Upcoming</span>
+      </div>
+      <div class="sprint-title">Shopify webshop build — Sprint Review mid-June</div>
+      <div class="sprint-desc">Domain, theme, product pages (Palo Santo + Timer), payment provider, newsletter opt-in, legal pages (Impressum, AGB, DSGVO). Sprint Review: test order end-to-end confirmed → Go / No-Go for Phase 3.</div>
+    </div>
+    <div class="sprint-card">
+      <div class="sprint-header">
+        <span class="sprint-id">Phase 3 · Content & Seeding</span>
+        <span class="status-pill pill-amber">Planned</span>
+      </div>
+      <div class="sprint-title">Social setup, seeding & soft launch</div>
+      <div class="sprint-desc">Instagram + TikTok profiles, first content batch (10 posts + 4 Reels), Spotify / Apple Music ambient playlists, newsletter flow live. 30–50 units seeded to creator network. Soft launch targeting first 10 organic orders.</div>
+    </div>
+    <div class="sprint-card">
+      <div class="sprint-header">
+        <span class="sprint-id">Phase 4 · Go-Live & Iterate</span>
+        <span class="status-pill pill-amber">Planned</span>
+      </div>
+      <div class="sprint-title">Full launch, PR activation & iteration</div>
+      <div class="sprint-desc">Full social content cadence, PR outreach to Condé Nast + Burda (target 1–2 placements), Shopify Analytics + UTMs live. Iterate on messaging and pricing. Target: EUR 1,000–2,500 net/month by December 2026.</div>
+    </div>
+  </div>
+
+  <div class="section-label">RAG Status</div>
+  <table class="rag-table">
+    <thead>
+      <tr>
+        <th style="width:24px"></th>
+        <th style="width:220px">Area</th>
+        <th style="width:110px">Status</th>
+        <th>Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="dot dot-green"></span></td>
+        <td>Brand positioning brief</td>
+        <td><span class="status-pill pill-green">Completed</span></td>
+        <td class="rag-evidence">Brand brief drafted; values, tone, and differentiation defined (Claude-assisted). Secular, accessible, pressure-free — consistently applied across all touchpoints.</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-green"></span></td>
+        <td>Logo + brand stamp design</td>
+        <td><span class="status-pill pill-green">In progress</span></td>
+        <td class="rag-evidence">Vector files for brand stamp available. Logo and colour palette in design (Figma). Founder review pending.</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-green"></span></td>
+        <td>Packaging concept</td>
+        <td><span class="status-pill pill-green">In progress</span></td>
+        <td class="rag-evidence">Paper bag + stamp specs being finalised for Palo Santo + Offline Timer. Brief to supplier in preparation.</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-green"></span></td>
+        <td>MVP scope decision</td>
+        <td><span class="status-pill pill-green">Completed</span></td>
+        <td class="rag-evidence">Scope locked: Palo Santo + Offline Timer only for launch. All other products (incense, candles) explicitly deferred to post-validation phase.</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-amber"></span></td>
+        <td>Tally survey — pre-build validation</td>
+        <td><span class="status-pill pill-amber">Upcoming</span></td>
+        <td class="rag-evidence">Survey to validate pricing (EUR 6.50), product appeal, and channel preference before Shopify build begins. Target: min. 30 responses collected and analysed.</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-amber"></span></td>
+        <td>Palo Santo supplier contract</td>
+        <td><span class="status-pill pill-amber">In progress</span></td>
+        <td class="rag-evidence">Supplier sourcing initiated. SERFOR Peru certification to be verified and documented before any public sustainability claims. Contract finalisation planned after Shopify setup begins.</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-amber"></span></td>
+        <td>Shopify webshop build</td>
+        <td><span class="status-pill pill-amber">Upcoming</span></td>
+        <td class="rag-evidence">Sprint starts May 2026. Domain, theme, product pages, payment provider, legal pages, newsletter opt-in. Sprint Review (Go / No-Go) scheduled mid-June 2026.</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-amber"></span></td>
+        <td>Social channels (IG + TikTok)</td>
+        <td><span class="status-pill pill-amber">Planned</span></td>
+        <td class="rag-evidence">Setup planned for Phase 3 (June – August 2026). Content plan and first batch of posts to be developed with Claude-assisted caption frameworks.</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-amber"></span></td>
+        <td>Creator seeding network</td>
+        <td><span class="status-pill pill-amber">Planned</span></td>
+        <td class="rag-evidence">30–50 units to be dispatched to committed creators from founder's personal network in August – September 2026. Creator brief in preparation.</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-amber"></span></td>
+        <td>PR outreach (Condé Nast / Burda)</td>
+        <td><span class="status-pill pill-amber">Planned</span></td>
+        <td class="rag-evidence">Existing editorial contacts to be activated in Phase 4 (Oct – Nov 2026). Target: 1–2 placements by end of 2026; 3–5 by Q1 2027.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-label">High-Level Roadmap</div>
+  <div class="roadmap-grid">
+    <div class="roadmap-phase">
+      <div class="roadmap-phase-header" style="background:#EAF3DE;color:#27500A">Phase 1 · Apr – May 2026</div>
+      <div class="roadmap-phase-body">
+        <div class="roadmap-item">Brand positioning + brief</div>
+        <div class="roadmap-item">Logo + stamp design</div>
+        <div class="roadmap-item">Packaging concept</div>
+        <div class="roadmap-item">Tally survey</div>
+        <div class="roadmap-item">Supplier sourcing (Palo Santo)</div>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="roadmap-phase-header" style="background:#E6F1FB;color:#0C447C">Phase 2 · May – Mid-Jun 2026</div>
+      <div class="roadmap-phase-body">
+        <div class="roadmap-item">Shopify store setup</div>
+        <div class="roadmap-item">Product pages + copy</div>
+        <div class="roadmap-item">Newsletter opt-in + flow</div>
+        <div class="roadmap-item">Legal pages (DE)</div>
+        <div class="roadmap-item">Test order QA</div>
+        <div class="roadmap-item highlight-amber">⚡ Sprint Review — Go/No-Go</div>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="roadmap-phase-header" style="background:#EEEDFE;color:#3C3489">Phase 3 · Jun – Sep 2026</div>
+      <div class="roadmap-phase-body">
+        <div class="roadmap-item">IG + TikTok setup</div>
+        <div class="roadmap-item">Content plan + Reels</div>
+        <div class="roadmap-item">Spotify / Apple Music</div>
+        <div class="roadmap-item">Creator seeding</div>
+        <div class="roadmap-item">Soft launch</div>
+        <div class="roadmap-item highlight-green">10 organic orders</div>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="roadmap-phase-header" style="background:#F1EFE8;color:#444441">Phase 4 · Oct 2026 – Q1 2027</div>
+      <div class="roadmap-phase-body">
+        <div class="roadmap-item">Full launch</div>
+        <div class="roadmap-item">PR: Condé Nast + Burda</div>
+        <div class="roadmap-item">Analytics + iteration</div>
+        <div class="roadmap-item">Repeat purchase campaigns</div>
+        <div class="roadmap-item">Product line expansion</div>
+        <div class="roadmap-item highlight-green">EUR 4,500–5,000/month</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">North Star Metric</div>
+  <div class="north-star">
+    <div class="north-star-title">MVP success is defined by one number</div>
+    <div class="north-star-desc">10 organic orders from unique customers within 4 weeks of launch — generated without paid advertising. This single metric validates that the product, price point (EUR 6.50), and core messaging work before anything else is built or scaled.</div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-note">Reset Club · Capstone Project · AI Project Management Program · Version 3.0</div>
+    <div class="footer-note">Miriam Laubner · May 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
